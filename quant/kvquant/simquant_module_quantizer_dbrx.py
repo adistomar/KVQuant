@@ -592,7 +592,7 @@ class QuantLinearSim(nn.Module):
         self.bits = bits
 
         self.weight = weight.T.detach().cpu()
-        if bias:
+        if bias is not None:
             self.bias = bias.detach().cpu()
         else:
             self.bias = None
@@ -928,7 +928,7 @@ def make_quant_sim(
                                                     tmp.in_features,
                                                     tmp.out_features,
                                                     tmp.weight,
-                                                    tmp.bias is not None,
+                                                    tmp.bias,
                                                     perchannel=perchannel,
                                                     include_sparse=include_sparse,
                                                     sparsity_threshold=sparsity_threshold,
